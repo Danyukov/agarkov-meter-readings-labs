@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ЛР4 — облачные веб-функции</title><link rel="stylesheet" href="/lab4/style.css"><script src="/lab4/app.js" defer></script></head>
+<body>
+<header class="topbar"><span class="brand">Веб-функции<span class="brand-dot">●</span></span><a href="/">К счётчикам ЛР2 ↗</a></header>
+<main>
+<div class="intro"><div><p class="eyebrow">ЛАБОРАТОРНАЯ РАБОТА 4</p><h1>Функции в облаке.<br>Один HTTP запрос.</h1><p class="lead">Python, C# и JavaScript за единым интерфейсом.<br>Агарков Е.А. · Вариант 9</p></div><div class="demo-badge"><span class="dot"></span> Render PaaS<span>Учебный Web Service</span></div></div>
+<p id="status" class="status" role="status" aria-live="polite">Выберите функцию и выполните запрос.</p>
+<div class="function-grid">
+<section class="panel"><div class="section-heading"><span class="step">01</span><h2>Евклидово расстояние</h2></div><p class="hint">Python · POST /functions/distance</p><p>Расстояние между двумя точками в пространстве одинаковой размерности.</p>
+<form id="distance"><fieldset><label for="x">Координаты x через пробел</label><input id="x" value="1 2" required><label for="y">Координаты y через пробел</label><input id="y" value="3 4" required><button type="submit">Вычислить расстояние</button></fieldset></form><pre id="distance-result" class="result" aria-live="polite">Здесь появится результат.</pre></section>
+<section class="panel"><div class="section-heading"><span class="step">02</span><h2>Расстояние Левенштейна</h2></div><p class="hint">C# / .NET · POST /functions/levenshtein</p><p>Минимальное число вставок, удалений и замен символов для превращения одной строки в другую.</p>
+<form id="levenshtein"><fieldset><label for="a">Первая строка</label><input id="a" value="кот"><label for="b">Вторая строка</label><input id="b" value="кит"><label class="check"><input id="case-sensitive" type="checkbox" checked> Учитывать регистр</label><button type="submit">Сравнить строки</button></fieldset></form><pre id="levenshtein-result" class="result" aria-live="polite">Здесь появится результат.</pre></section>
+<section class="panel"><div class="section-heading"><span class="step">03</span><h2>Фигуры и их площади</h2></div><p class="hint">Python · GET /functions/figures?param=3%204%200</p><p>Собственный JSON-источник содержит круг, квадрат, прямоугольники и треугольник. Можно выбрать номера и масштаб.</p>
+<form id="figures"><fieldset><label for="ids">Номера фигур через пробел</label><input id="ids" value="3 4 0" required><label for="scale">Масштаб линейных размеров</label><input id="scale" type="number" min="0.001" max="100" step="any" value="1" required><button type="submit">Получить фигуры</button></fieldset></form><pre id="figures-result" class="result" aria-live="polite">Здесь появится результат.</pre></section>
+<section class="panel"><div class="section-heading"><span class="step">04</span><h2>Расход по счётчику</h2></div><p class="hint">JavaScript · POST /functions/consumption</p><p>Своя функция для варианта 9: расход за период и ориентировочная стоимость по заданному тарифу.</p>
+<form id="consumption"><fieldset><div class="form-row"><div><label for="previous">Предыдущее показание</label><input id="previous" type="number" min="0" step="any" value="120.5" required></div><div><label for="current">Текущее показание</label><input id="current" type="number" min="0" step="any" value="128.7" required></div></div><label for="tariff">Тариф за единицу ресурса</label><input id="tariff" type="number" min="0" step="any" value="45" required><button type="submit">Рассчитать расход</button></fieldset></form><pre id="consumption-result" class="result" aria-live="polite">Здесь появится результат.</pre></section>
+</div>
+<section class="panel debug-panel"><h2>Журнал HTTP запросов и ответов</h2><p class="hint">Новые вызовы сверху. Содержимое запроса, HTTP-статус, время и JSON ответа.</p><div id="log"></div></section>
+<footer>Render Web Service — PaaS развёртывание функций. Среда не эмулирует Yandex Cloud Functions.</footer>
+</main></body></html>

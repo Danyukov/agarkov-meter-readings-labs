@@ -1,0 +1,9 @@
+{
+  "name": "meter-readings-lab2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ЛР2, вариант 9: тонкий JavaScript-клиент и REST-серверная заглушка",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test test/api.test.js" }
+}

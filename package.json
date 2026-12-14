@@ -1,0 +1,11 @@
+{
+  "name": "agarkov-mobile-network-labs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node lab4/server.js",
+    "test": "node --test lab2/test/api.test.js lab4/test/functions.test.js"
+  }
+}

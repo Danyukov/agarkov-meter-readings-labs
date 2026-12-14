@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: agarkov-meter-readings
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: STORAGE_MODE
+        value: ephemeral
+      - key: DATA_FILE
+        value: /tmp/meter-readings/db.json

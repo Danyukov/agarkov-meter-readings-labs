@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Показания — квартирные счётчики</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><span class="brand">Показания<span class="brand-dot">●</span></span><span>Лабораторная работа 2 · Вариант 9</span></header>
+  <main>
+    <p id="cloud-notice" class="status" hidden></p>
+    <a id="lab4-link" href="/lab4" hidden>ЛР4 — облачные веб-функции ↗</a>
+    <div class="intro"><div><p class="eyebrow">УЧЁТ КОММУНАЛЬНЫХ РЕСУРСОВ</p><h1>Ваши счётчики.<br>Всё под контролем.</h1><p class="lead">Выберите квартиру и прибор, чтобы передать показание<br class="desktop"> или просмотреть историю.</p></div><div class="demo-badge"><span class="dot"></span> Учебный сервер<span>Демонстрационный жилец</span></div></div>
+    <p id="status" class="status" role="status" aria-live="polite">Подключение к серверу…</p>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="objects-title">
+        <div class="section-heading"><span class="step">01</span><h2 id="objects-title">Квартира и счётчик</h2></div>
+        <fieldset id="selection-fields"><legend class="sr-only">Выбор объектов</legend>
+          <label for="apartment">Квартира</label><select id="apartment"></select>
+          <div class="toolbar"><button id="apartment-info" class="quiet" type="button">Сведения</button><button id="apartment-edit" class="quiet" type="button">Изменить</button><button id="apartment-delete" class="quiet danger" type="button">Удалить</button></div>
+          <label for="meter">Счётчик</label><select id="meter"></select>
+          <p id="meter-info" class="hint"></p>
+          <div class="toolbar"><button id="meter-details" class="quiet" type="button">Сведения</button><button id="meter-edit" class="quiet" type="button">Изменить</button><button id="meter-delete" class="quiet danger" type="button">Удалить</button></div>
+          <button id="refresh" class="secondary full" type="button">Обновить данные</button>
+        </fieldset>
+        <details><summary>Добавить или изменить квартиру</summary>
+          <form id="apartment-form"><fieldset><legend class="sr-only">Данные квартиры</legend><input id="apartment-id" type="hidden"><label for="address">Адрес квартиры</label><input id="address" required maxlength="200" placeholder="Улица, дом, квартира"><div class="toolbar"><button type="submit">Сохранить</button><button id="apartment-cancel" type="button" class="quiet">Новая квартира</button></div></fieldset></form>
+        </details>
+        <details><summary>Добавить или изменить счётчик</summary>
+          <form id="meter-form"><fieldset><legend class="sr-only">Данные счётчика</legend><input id="meter-id" type="hidden"><label for="meter-name">Название</label><input id="meter-name" required maxlength="80" placeholder="Например, вода на кухне"><label for="meter-type">Тип ресурса</label><select id="meter-type"><option value="cold_water">Холодная вода</option><option value="hot_water">Горячая вода</option><option value="gas">Газ</option><option value="electricity">Электроэнергия</option></select><label for="serial">Заводской номер</label><input id="serial" required maxlength="80"><div class="toolbar"><button type="submit">Сохранить</button><button id="meter-cancel" type="button" class="quiet">Новый счётчик</button></div></fieldset></form>
+        </details>
+      </section>
+      <div class="right-column">
+        <section class="panel reading-panel" aria-labelledby="reading-title">
+          <div class="section-heading"><span class="step">02</span><h2 id="reading-title">Передать показание</h2></div>
+          <p id="last-reading" class="latest">Выберите счётчик</p>
+          <form id="reading-form"><fieldset><legend class="sr-only">Данные показания</legend><input id="reading-id" type="hidden">
+            <div class="form-row"><div><label for="period">Отчётный месяц</label><input id="period" type="month" required min="1900-01"></div><div><label for="reading-date">Дата снятия</label><input id="reading-date" type="date" required></div></div>
+            <label for="value">Накопительное показание <span id="unit"></span></label><input id="value" class="value-input" type="number" min="0" step="any" required placeholder="0,00" inputmode="decimal">
+            <p class="hint">Введите значение с прибора, а не расход за месяц.</p>
+            <div class="toolbar"><button id="reading-submit" type="submit">Передать показание <span aria-hidden="true">↗</span></button><button id="reading-cancel" type="button" class="quiet" hidden>Отменить изменение</button></div>
+          </fieldset></form>
+        </section>
+        <section class="panel" aria-labelledby="history-title"><div class="section-heading"><span class="step">03</span><h2 id="history-title">История показаний</h2><span id="reading-count" class="count">0</span></div><p id="closed-period" class="hint"></p>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Месяц</th><th scope="col">Дата</th><th scope="col">Показание</th><th scope="col">Действия</th></tr></thead><tbody id="history"></tbody></table></div><p id="empty-history" class="empty" hidden>Пока нет показаний. Передайте первое выше.</p>
+        </section>
+      </div>
+    </div>
+    <section class="panel debug-panel"><details id="debug-panel" open><summary>Журнал REST запросов и ответов <span class="hint">GET · POST · PUT · DELETE</span></summary><p class="hint">Здесь видны метод, URL, JSON запроса, HTTP-статус, заголовки и тело ответа. Новые запросы появляются сверху.</p><button id="clear-log" class="quiet" type="button">Очистить журнал</button><div id="log"></div></details>
+      <details><summary>Настройки сервера и произвольный запрос</summary><form id="connection-form"><fieldset><legend class="sr-only">Подключение</legend><label for="api-base">Адрес REST сервера</label><input id="api-base" type="url" required><label for="token">Учебный токен X-Demo-Token</label><input id="token" value="demo-user-1" required><button type="submit">Подключиться</button></fieldset></form>
+        <form id="request-form"><fieldset><legend>Проверка API</legend><div class="form-row"><div><label for="request-method">Метод</label><select id="request-method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>OPTIONS</option></select></div><div><label for="request-path">Путь</label><input id="request-path" value="/apartments" required pattern="/.*"></div></div><label for="request-body">Тело JSON для POST и PUT</label><textarea id="request-body" rows="4" placeholder='{"address":"Новый адрес"}'></textarea><button type="submit">Отправить запрос</button></fieldset></form>
+      </details>
+    </section>
+    <footer>Один REST сервер · браузерный клиент на JavaScript · адаптивный интерфейс</footer>
+  </main>
+</body>
+</html>

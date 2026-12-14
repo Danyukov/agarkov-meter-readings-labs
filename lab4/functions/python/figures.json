@@ -1,0 +1,7 @@
+[
+  {"id": 0, "type": "circle", "radius": 2},
+  {"id": 1, "type": "square", "side": 3},
+  {"id": 2, "type": "rectangle", "width": 5, "height": 2},
+  {"id": 3, "type": "triangle", "a": 3, "b": 4, "c": 5},
+  {"id": 4, "type": "rectangle", "width": 3, "height": 4}
+]

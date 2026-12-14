@@ -1,0 +1,16 @@
+.git
+.qa
+**/.gradle
+**/build
+**/bin
+**/obj
+**/out
+**/data
+lab1
+lab3
+**/*.docx
+**/*.zip
+**/*.rar
+**/*.png
+**/evidence
+**/node_modules
